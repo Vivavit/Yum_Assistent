@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline';" />
+  <title>Yum Area Select</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: rgba(0, 0, 0, 0.28);
+      cursor: crosshair;
+      user-select: none;
+      -webkit-user-select: none;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    .hint-pill {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: rgba(12, 12, 12, 0.9);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    #selection-box {
+      position: fixed;
+      display: none;
+      border: 2px solid #ffffff;
+      background: rgba(255, 255, 255, 0.08);
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.55);
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="hint-pill">Drag over anything to ask Yum • Esc to cancel</div>
+  <div id="selection-box"></div>
+
+  <script>
+    (function () {
+      const box = document.getElementById('selection-box');
+      let isDragging = false;
+      let startX = 0;
+      let startY = 0;
+
+      function updateBox(x, y, width, height) {
+        box.style.left = `${x}px`;
+        box.style.top = `${y}px`;
+        box.style.width = `${width}px`;
+        box.style.height = `${height}px`;
+      }
+
+      window.addEventListener('mousedown', (e) => {
+        if (e.button !== 0) return;
+        isDragging = true;
+        startX = e.clientX;
+        startY = e.clientY;
+        box.style.display = 'block';
+        updateBox(startX, startY, 0, 0);
+      });
+
+      window.addEventListener('mousemove', (e) => {
+        if (!isDragging) return;
+        const x = Math.min(startX, e.clientX);
+        const y = Math.min(startY, e.clientY);
+        const width = Math.abs(e.clientX - startX);
+        const height = Math.abs(e.clientY - startY);
+        updateBox(x, y, width, height);
+      });
+
+      window.addEventListener('mouseup', (e) => {
+        if (e.button !== 0 || !isDragging) return;
+        isDragging = false;
+        box.style.display = 'none';
+
+        const x = Math.round(Math.min(startX, e.clientX));
+        const y = Math.round(Math.min(startY, e.clientY));
+        const width = Math.round(Math.abs(e.clientX - startX));
+        const height = Math.round(Math.abs(e.clientY - startY));
+
+        if (width >= 16 && height >= 16) {
+          window.areaAPI?.submit({
+            x,
+            y,
+            width,
+            height,
+            winW: window.innerWidth,
+            winH: window.innerHeight,
+          });
+        }
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          window.areaAPI?.cancel();
+        }
+      });
+
+      window.addEventListener('contextmenu', (e) => {
+        e.preventDefault();
+        window.areaAPI?.cancel();
+      });
+    })();
+  </script>
+</body>
+</html>

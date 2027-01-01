@@ -1,0 +1,53 @@
+# Environment & secrets
+.env
+.env.local
+data/.bridge_token
+data/.shutdown
+
+# Personal runtime data (memories, tasks, browser session, voice samples)
+data/yum_memory.db*
+data/todos.json
+data/todos_test.json
+data/timers.json
+data/temp_recording.wav
+data/wake_word_samples/
+data/git_sandbox/
+notes/journal.md
+notes/journal_test.md
+browser/profile/
+browser/downloads/
+
+# Large model weights (download via scripts/setup_models.py)
+tts/*.onnx
+tts/*.bin
+!models/wake_word/yum.onnx
+
+# Logs & caches
+logs/
+*.log
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Desktop build outputs & dependencies
+desktop/node_modules/
+desktop/dist/
+*.exe
+*.asar
+
+# Extra
+data/*.db
+data/.window_pos.json
+data/ideas.json
+notes/*
+node_modules/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.bak
+*.tmp

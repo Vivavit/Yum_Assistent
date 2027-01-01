@@ -1,0 +1,90 @@
+{
+  "name": "yum-dynamic-island",
+  "version": "1.0.0",
+  "description": "Dynamic Island & Iron Man HUD Desktop App for Yum AI Companion",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build:exe": "electron-builder --win --dir",
+    "build:portable": "electron-builder --win portable",
+    "build:installer": "electron-builder --win nsis",
+    "build:all": "electron-builder --win",
+    "build:linux": "electron-builder --linux",
+    "build:appimage": "electron-builder --linux AppImage",
+    "build:deb": "electron-builder --linux deb",
+    "build:linux:dir": "electron-builder --linux --dir"
+  },
+  "keywords": [
+    "ai",
+    "assistant",
+    "dynamic-island",
+    "hud",
+    "electron"
+  ],
+  "author": "Yum AI Team",
+  "license": "MIT",
+  "homepage": "https://github.com/Vivavit/Yum_Assistent#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Vivavit/Yum_Assistent.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Vivavit/Yum_Assistent/issues"
+  },
+  "devDependencies": {
+    "electron": "^34.0.0",
+    "electron-builder": "^26.15.3"
+  },
+  "build": {
+    "appId": "com.yum.ai.companion",
+    "productName": "Yum",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "overlay_preload.js",
+      "area_preload.js",
+      "wizard_preload.js",
+      "src/**/*",
+      "assets/**/*",
+      "node_modules/**/*"
+    ],
+    "extraFiles": [
+      {
+        "from": "../VERSION",
+        "to": "VERSION"
+      }
+    ],
+    "win": {
+      "icon": "assets/icon.ico",
+      "target": [
+        "dir",
+        "portable",
+        "nsis"
+      ],
+      "requestedExecutionLevel": "asInvoker"
+    },
+    "portable": {
+      "artifactName": "Yum.exe"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Yum AI Companion",
+      "uninstallDisplayName": "Yum AI Companion"
+    },
+    "linux": {
+      "icon": "assets/icon.png",
+      "category": "Utility",
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "maintainer": "Yum AI Team"
+    }
+  }
+}

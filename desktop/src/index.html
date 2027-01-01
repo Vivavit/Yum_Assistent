@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src ws://127.0.0.1:8765; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:;" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yum</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Shared SVG hand-drawn wobble filter (imperfect ink lines everywhere) -->
+  <svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true">
+    <defs>
+      <filter id="sketch-wobble" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.8" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Hand-Drawn Sketchbook Yum Companion Shell -->
+  <div id="island-container" class="island-container state-idle">
+
+    <!-- 1. Yum's Hand-Drawn Black & White Circle Face (Always stays a wobbly sketched circle) -->
+    <div id="island-pill" class="island-pill">
+      <!-- Imperfect double-stroke hand-drawn white chalk/ink ring on pure black -->
+      <svg class="orb-sketch-ring" viewBox="0 0 100 100" aria-hidden="true">
+        <path d="M 51 5 C 76 4, 95 22, 95 49 C 95 77, 74 96, 48 95 C 21 94, 4 75, 5 48 C 6 22, 26 6, 51 5 Z"
+              fill="#000000" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" />
+        <path d="M 48 7 C 75 6, 93 25, 93 52 C 92 78, 72 94, 51 94 C 24 94, 7 73, 7 50 C 7 24, 24 8, 48 7 Z"
+              fill="none" stroke="#FFFFFF" stroke-width="1.3" stroke-linecap="round" opacity="0.72" />
+      </svg>
+
+      <div class="yum-face-stage" id="pill-wake-trigger" role="button" tabindex="0" aria-label="Yum assistant: click to poke, double-click or press Enter to wake and listen, right-click for menu" title="Click: Poke • Double-Click / Alt+Y: Wake & Listen • Right-Click: Menu">
+        <div class="avatar-ring" id="avatar-ring">
+          <!-- Sketch Reaction Particles (Poke / Sleepy Zzz) -->
+          <div class="particle-burst-container" id="particle-burst-container" aria-hidden="true"></div>
+          <div class="sleep-zzz-container" id="sleep-zzz-container" aria-hidden="true">
+            <span class="zzz-char z1">z</span>
+            <span class="zzz-char z2">Z</span>
+          </div>
+
+          <!-- Yum Pure Black & White Hand-Drawn Face SVG -->
+          <svg class="yum-face-svg" id="yum-face-svg" viewBox="0 0 120 64" width="96" height="52" aria-hidden="true">
+            <!-- Hand-drawn Listening Soundwave Arcs -->
+            <g class="listen-waves" id="listen-waves" aria-hidden="true">
+              <path class="listen-wave wave-l1" d="M 14 27.5 Q 10 34 14.5 40.5" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" />
+              <path class="listen-wave wave-l2" d="M 10.5 23.5 Q 6.5 34 10.5 44.5" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" />
+              <path class="listen-wave wave-r1" d="M 106 27.5 Q 110 34 105.5 40.5" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" />
+              <path class="listen-wave wave-r2" d="M 109.5 23.5 Q 113.5 34 109.5 44.5" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" />
+            </g>
+
+            <!-- Hand-drawn Thinking Dots Above Ears -->
+            <g class="thinking-cues" id="thinking-cues" aria-hidden="true">
+              <circle class="think-dot d1" cx="51.5" cy="7.5" r="2.0" fill="#FFFFFF" />
+              <circle class="think-dot d2" cx="60" cy="6.8" r="2.2" fill="#FFFFFF" />
+              <circle class="think-dot d3" cx="68.5" cy="7.6" r="1.9" fill="#FFFFFF" />
+            </g>
+
+            <g class="face-root" id="face-root">
+              <!-- Hand-drawn Cute Ear / Eyebrow Beans -->
+              <g class="ears-layer" id="ears-layer">
+                <g class="ear-wrap ear-left-wrap" id="ear-left-wrap">
+                  <path class="yum-ear ear-left" id="ear-left"
+                        d="M 41 16.5 C 40 12.2, 44.5 9.8, 49.5 11.6 C 52.5 12.6, 52.8 15.8, 50.2 17.4 C 47.2 18.8, 42 18.4, 41 16.5 Z"
+                        fill="#FFFFFF" />
+                </g>
+                <g class="ear-wrap ear-right-wrap" id="ear-right-wrap">
+                  <path class="yum-ear ear-right" id="ear-right"
+                        d="M 79 16.5 C 80 12.2, 75.5 9.8, 70.5 11.6 C 67.5 12.6, 67.2 15.8, 69.8 17.4 C 72.8 18.8, 78 18.4, 79 16.5 Z"
+                        fill="#FFFFFF" />
+                </g>
+              </g>
+
+              <!-- Expressive Pure White Eyes -->
+              <g class="eyes-normal" id="eyes-normal">
+                <g class="eye-wrap eye-left-wrap" id="eye-left-wrap">
+                  <path class="yum-eye eye-left" id="eye-left"
+                        d="M 22 41 C 21 25, 31 19, 40.5 20 C 48.5 21, 51.5 29, 50 41 C 49.5 44, 45 45, 36 45 C 26 45, 22.5 43.5, 22 41 Z"
+                        fill="#FFFFFF" />
+                  <circle class="eye-pupil eye-pupil-left" id="eye-pupil-left" cx="37" cy="34" r="4.2" fill="#000000" />
+                  <circle class="eye-glint" cx="34.8" cy="31.5" r="1.7" fill="#FFFFFF" />
+                </g>
+                <g class="eye-wrap eye-right-wrap" id="eye-right-wrap">
+                  <path class="yum-eye eye-right" id="eye-right"
+                        d="M 98 41 C 99 25, 89 19, 79.5 20 C 71.5 21, 68.5 29, 70 41 C 70.5 44, 75 45, 84 45 C 94 45, 97.5 43.5, 98 41 Z"
+                        fill="#FFFFFF" />
+                  <circle class="eye-pupil eye-pupil-right" id="eye-pupil-right" cx="83" cy="34" r="4.2" fill="#000000" />
+                  <circle class="eye-glint" cx="80.8" cy="31.5" r="1.7" fill="#FFFFFF" />
+                </g>
+              </g>
+
+              <!-- Happy Arc Eyes (^ ^ on poke / delight) -->
+              <g class="eyes-happy" id="eyes-happy">
+                <path class="eye-arc eye-arc-left" d="M 25 36 Q 36 22 47 36" fill="none" stroke="#FFFFFF" stroke-width="4.8" stroke-linecap="round" />
+                <path class="eye-arc eye-arc-right" d="M 73 36 Q 84 22 95 36" fill="none" stroke="#FFFFFF" stroke-width="4.8" stroke-linecap="round" />
+              </g>
+
+              <!-- Expressive Hand-Drawn White Mouth -->
+              <g class="mouth-layer" id="mouth-layer">
+                <path class="visage-mouth-wave" id="visage-mouth-wave"
+                      d="M 48 50.5 Q 60 57 72 50.5"
+                      fill="none" stroke="#FFFFFF" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
+              </g>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Compact Monochrome Mic EQ & Status Whisper -->
+      <div class="pill-bottom-hud" aria-hidden="false">
+        <div class="mic-eq" id="mic-eq" aria-hidden="true">
+          <span class="mic-bar"></span>
+          <span class="mic-bar"></span>
+          <span class="mic-bar"></span>
+          <span class="mic-bar"></span>
+          <span class="mic-bar"></span>
+        </div>
+        <div class="face-status-badge" id="face-status-badge" aria-live="polite"></div>
+      </div>
+
+      <!-- Hidden/Legacy Elements Preserved for Functional Compatibility -->
+      <div class="hidden-controls" style="display: none;">
+        <span id="status-dot" class="status-dot"></span>
+        <span id="status-label" class="status-label">Ready</span>
+        <canvas id="visualizer-canvas" width="60" height="16"></canvas>
+      </div>
+    </div>
+
+    <!-- 2. Expandable Monochrome Body (Only Shown When Speaking, Typing, or Right-Click Menu Open) -->
+    <div id="notch-body" class="notch-body">
+
+      <!-- 2A. Quick Text Input Row -->
+      <div id="island-input-bar" class="island-input-bar" style="display: none;">
+        <input 
+          type="text" 
+          id="prompt-input" 
+          class="prompt-input" 
+          placeholder="Message Yum... (Enter to send, Esc to close)"
+          autocomplete="off"
+        />
+        <button id="send-prompt-btn" class="send-btn" title="Send" aria-label="Send message">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </button>
+      </div>
+
+      <!-- 2B. Live Tool Execution / Safety Confirmation Banner -->
+      <div id="step-banner" class="step-banner" style="display: none;">
+        <div class="step-spinner" id="step-spinner"></div>
+        <div class="step-info">
+          <span id="step-title" class="step-title">Working...</span>
+          <span id="step-desc" class="step-desc">Processing request</span>
+        </div>
+        <div id="confirm-actions" class="confirm-actions" style="display: none;">
+          <button id="confirm-yes-btn" class="confirm-btn yes" title="Allow (Ctrl+Enter)">Allow</button>
+          <button id="confirm-no-btn" class="confirm-btn no" title="Deny (Esc)">Deny</button>
+        </div>
+      </div>
+
+      <!-- 2B-alt. Offline / Engine Recovery Banner (Shown if bridge stays disconnected >5s) -->
+      <div id="offline-recovery-banner" class="offline-recovery-banner" style="display: none;" role="status" aria-live="polite">
+        <div class="offline-recovery-top">
+          <div class="offline-recovery-title">
+            <span class="offline-dot" aria-hidden="true"></span>
+            <span id="offline-recovery-text">AI Engine Offline</span>
+          </div>
+          <button id="dismiss-offline-btn" class="offline-dismiss-btn" title="Dismiss" aria-label="Dismiss offline notice">✕</button>
+        </div>
+        <div class="offline-recovery-desc" id="offline-recovery-desc">Unable to reach Yum's local engine on port 8765.</div>
+        <div class="offline-recovery-actions">
+          <button id="offline-restart-btn" class="offline-action-btn primary" type="button">Restart Engine</button>
+          <button id="offline-wizard-btn" class="offline-action-btn" type="button">Setup Wizard</button>
+        </div>
+      </div>
+
+      <!-- 2C. Hand-Drawn Black & White Speech Bubble Card -->
+      <div id="island-card" class="island-card" style="display: none;">
+        <svg class="bubble-tail-svg" viewBox="0 0 36 18" width="32" height="16" aria-hidden="true">
+          <path d="M 5 17 C 12 13, 16 6, 19 2 C 20 8, 24 14, 31 17 Z" fill="#000000" />
+          <path d="M 5 16.5 C 12 12.5, 16 6, 18.8 1.8 C 20.4 7.5, 24 13.5, 31 16.5" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M 7 17 C 13 13, 17 7, 19.5 2.5 C 21 8.5, 24.5 14, 29.5 16.8" fill="none" stroke="#FFFFFF" stroke-width="1.1" stroke-linecap="round" opacity="0.7" />
+        </svg>
+        <div class="card-header">
+          <div class="card-header-left">
+            <span id="card-tag" class="card-tag">YUM</span>
+            <span id="auto-dismiss-timer" class="auto-dismiss-timer" style="display: none;"></span>
+          </div>
+          <div class="card-header-actions">
+            <button id="expand-card-btn" class="card-action-btn" title="Expand long text" style="display: none;">Expand</button>
+            <button id="pin-card-btn" class="card-action-btn" title="Pin">Pin</button>
+            <button id="copy-card-btn" class="card-action-btn" title="Copy">Copy</button>
+            <button id="open-chat-tab-btn" class="card-action-btn" title="Menu">Menu</button>
+            <button id="close-card-btn" class="card-close-btn" title="Close (Esc)" aria-label="Close response card">✕</button>
+          </div>
+        </div>
+
+        <div id="card-user-prompt" class="card-user-prompt" style="display: none;">
+          <span class="prompt-prefix">You</span>
+          <span id="user-prompt-text" class="user-prompt-text"></span>
+        </div>
+
+        <div id="card-content" class="card-content"></div>
+      </div>
+
+      <!-- 2D. Right-Click Popout Panel (Chat, Tasks, Memory, Settings) -->
+      <div id="management-drawer" class="management-drawer" style="display: none;">
+        <!-- Quick Bar inside Drawer for Chat Input, Voice Wake, and Mode Switch -->
+        <div class="drawer-top-actions">
+          <button id="voice-wake-btn" class="mono-pill-btn" title="Wake Yum & Listen (Alt+Y / Win+Alt+Space)">
+            <span>🎤 Listen</span>
+          </button>
+          <button id="quick-chat-btn" class="mono-pill-btn" title="Type a message (Ctrl+K)">
+            <span>⌨ Type</span>
+          </button>
+          <button id="model-toggle-btn" class="mono-pill-btn" title="Switch Chat vs Agent Mode">
+            <span id="model-icon">⚡</span>
+            <span id="model-name">Chat</span>
+          </button>
+          <button id="drawer-toggle-btn" class="mono-pill-btn" style="display: none;"></button>
+          <button id="close-drawer-btn" class="drawer-close-inline" title="Close Panel (Esc)" aria-label="Close panel">✕</button>
+        </div>
+
+        <div class="drawer-tabs-bar">
+          <button class="drawer-tab active" data-tab="chat">
+            <span>Chat</span>
+          </button>
+          <button class="drawer-tab" data-tab="tasks">
+            <span>To-Dos</span>
+            <span id="tasks-badge" class="tab-badge" style="display: none;">0</span>
+          </button>
+          <button class="drawer-tab" data-tab="memory">
+            <span>Memory</span>
+            <span id="memory-badge" class="tab-badge" style="display: none;">0</span>
+          </button>
+          <button class="drawer-tab" data-tab="settings">
+            <span>Settings</span>
+          </button>
+        </div>
+
+        <div class="drawer-tab-body">
+          <!-- TAB 1: Chat History -->
+          <div id="tab-pane-chat" class="tab-pane active">
+            <div class="pane-header">
+              <span class="pane-title">History</span>
+              <button id="clear-history-btn" class="pane-action-btn">Clear</button>
+            </div>
+            <div id="history-stream" class="history-stream">
+              <div class="pane-empty">Double-click Yum's face to talk, or click Type above.</div>
+            </div>
+          </div>
+
+          <!-- TAB 2: To-Do List -->
+          <div id="tab-pane-tasks" class="tab-pane">
+            <div class="todo-add-form">
+              <input type="text" id="new-todo-input" class="todo-input" placeholder="Add a task..." />
+              <button id="add-todo-btn" class="todo-add-btn" title="Add task" aria-label="Add task">+</button>
+            </div>
+            <div id="todos-list" class="todos-list">
+              <div class="pane-empty">No active tasks.</div>
+            </div>
+          </div>
+
+          <!-- TAB 3: Learned Memory Facts -->
+          <div id="tab-pane-memory" class="tab-pane">
+            <div class="pane-header">
+              <span class="pane-title">Saved Memory</span>
+              <button id="refresh-memory-btn" class="pane-action-btn">↻ Refresh</button>
+            </div>
+            <div id="memory-list" class="memory-list">
+              <div class="pane-empty">No saved facts yet.</div>
+            </div>
+          </div>
+
+          <!-- TAB 4: Settings & Controls -->
+          <div id="tab-pane-settings" class="tab-pane">
+            <div class="settings-container">
+              <div class="settings-group">
+                <label class="settings-label">Microphone</label>
+                <select id="mic-select" class="settings-select">
+                  <option value="">Default Microphone</option>
+                </select>
+              </div>
+
+              <div class="settings-group">
+                <label class="settings-label">Voice</label>
+                <select id="voice-select" class="settings-select">
+                  <option value="bf_alice">bf_alice</option>
+                </select>
+              </div>
+
+              <div class="settings-group">
+                <label class="settings-label">Timers</label>
+                <div id="timers-display" class="timers-display">No active timers.</div>
+              </div>
+
+              <div class="settings-group">
+                <div class="settings-checkbox-row">
+                  <input type="checkbox" id="autostart-toggle" />
+                  <label for="autostart-toggle" id="autostart-label" class="settings-checkbox-label">Start Yum with Windows</label>
+                </div>
+              </div>
+
+              <div class="settings-group" style="padding: 6px 8px; background: rgba(255,255,255,0.04); border-radius: 6px; font-size: 11px; line-height: 1.6; color: var(--text-secondary);">
+                <div><span id="hud-wake-shortcut" style="color: #fff; font-weight: 600;">Alt+Y / Win+Alt+Space</span> : Wake &amp; Listen</div>
+                <div><span style="color: #fff; font-weight: 600;">Ctrl+Shift+Space</span> : Summon Chat</div>
+                <div><span style="color: #fff; font-weight: 600;">Ctrl+Shift+A</span> : Ask About Screen Area</div>
+              </div>
+
+              <div class="settings-group about-card" id="about-diagnostics-card">
+                <div class="about-card-header">
+                  <span class="about-app-name" id="about-app-name">Yum AI Companion</span>
+                  <span class="about-version-badge" id="about-version-badge">v1.0.0</span>
+                </div>
+                <div class="about-meta-grid">
+                  <div class="about-meta-row">
+                    <span class="about-meta-key">Bridge</span>
+                    <span class="about-meta-val" id="about-bridge-state">Connecting...</span>
+                  </div>
+                  <div class="about-meta-row">
+                    <span class="about-meta-key">Brain</span>
+                    <span class="about-meta-val" id="about-llm-provider">—</span>
+                  </div>
+                  <div class="about-meta-row">
+                    <span class="about-meta-key">Voice</span>
+                    <span class="about-meta-val" id="about-tts-provider">—</span>
+                  </div>
+                </div>
+                <div class="about-actions-row">
+                  <button id="open-wizard-btn" class="pane-action-btn" type="button">Setup Wizard</button>
+                  <button id="restart-engine-btn" class="pane-action-btn" type="button">Restart Engine</button>
+                  <button id="open-logs-btn" class="pane-action-btn" type="button">Open Logs</button>
+                </div>
+              </div>
+
+              <div class="settings-group" style="flex-direction: row; gap: 8px; margin-top: 4px;">
+                <button id="quit-app-btn" class="pane-action-btn quit-btn">Quit Yum</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="visualizer.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

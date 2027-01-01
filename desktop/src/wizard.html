@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:;" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yum AI Companion — Setup Wizard</title>
+  <link rel="stylesheet" href="wizard.css" />
+</head>
+<body>
+  <div class="wizard-shell">
+    <!-- Custom Frameless Monochrome Titlebar -->
+    <header class="titlebar">
+      <div class="titlebar-brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-name">Yum AI Companion</span>
+        <span id="titlebar-version" class="version-pill">v1.0.0</span>
+      </div>
+      <div class="titlebar-controls">
+        <button id="btn-minimize" class="win-ctrl" type="button" title="Minimize" aria-label="Minimize window">
+          <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
+            <line x1="1" y1="5" x2="9" y2="5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+          </svg>
+        </button>
+        <button id="btn-close" class="win-ctrl win-close" type="button" title="Close" aria-label="Close setup wizard">
+          <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
+            <line x1="2" y1="2" x2="8" y2="8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+            <line x1="8" y1="2" x2="2" y2="8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Split Workspace -->
+    <div class="wizard-layout">
+      <!-- Left Step Sidebar -->
+      <aside class="wizard-sidebar" aria-label="Setup steps">
+        <div class="sidebar-mascot">
+          <div class="mascot-circle" aria-hidden="true">
+            <svg class="mascot-svg" viewBox="0 0 120 64" width="64" height="36">
+              <g class="mascot-face">
+                <path class="mascot-ear-l" d="M 41 16.5 C 40 12.5, 44 10, 49.5 11.5 C 52.5 12.5, 53 15.8, 50.5 17.5 C 47.5 18.8, 42 18.5, 41 16.5 Z" fill="#FFFFFF" />
+                <path class="mascot-ear-r" d="M 79 16.5 C 80 12.5, 76 10, 70.5 11.5 C 67.5 12.5, 67 15.8, 69.5 17.5 C 72.5 18.8, 78 18.5, 79 16.5 Z" fill="#FFFFFF" />
+                <g class="mascot-eyes">
+                  <path d="M 22 41 C 21 25, 31 19, 40.5 20 C 48.5 21, 51.5 29, 50 41 C 49.5 44, 45 45, 36 45 C 26 45, 22.5 43.5, 22 41 Z" fill="#FFFFFF" />
+                  <circle cx="37" cy="34" r="4.2" fill="#000000" />
+                  <circle cx="34.8" cy="31.5" r="1.7" fill="#FFFFFF" />
+                  <path d="M 98 41 C 99 25, 89 19, 79.5 20 C 71.5 21, 68.5 29, 70 41 C 70.5 44, 75 45, 84 45 C 94 45, 97.5 43.5, 98 41 Z" fill="#FFFFFF" />
+                  <circle cx="83" cy="34" r="4.2" fill="#000000" />
+                  <circle cx="80.8" cy="31.5" r="1.7" fill="#FFFFFF" />
+                </g>
+                <path d="M 48 50.5 Q 60 56.5 72 50.5" fill="none" stroke="#FFFFFF" stroke-width="4.4" stroke-linecap="round" />
+              </g>
+            </svg>
+          </div>
+          <div class="mascot-meta">
+            <div class="mascot-title">Setup Wizard</div>
+            <div id="wizard-mode-label" class="mascot-sub">First-Run Onboarding</div>
+          </div>
+        </div>
+
+        <nav class="stepper" role="tablist" aria-label="Wizard Steps">
+          <button class="step-nav-item active" type="button" data-step="1" aria-current="step">
+            <span class="step-num">1</span>
+            <span class="step-copy">
+              <span class="step-name">Welcome &amp; Profile</span>
+              <span class="step-hint">Name &amp; startup</span>
+            </span>
+          </button>
+          <button class="step-nav-item" type="button" data-step="2">
+            <span class="step-num">2</span>
+            <span class="step-copy">
+              <span class="step-name">System Check</span>
+              <span class="step-hint">Runtime &amp; devices</span>
+            </span>
+          </button>
+          <button class="step-nav-item" type="button" data-step="3">
+            <span class="step-num">3</span>
+            <span class="step-copy">
+              <span class="step-name">AI Brain</span>
+              <span class="step-hint">Gemini or Ollama</span>
+            </span>
+          </button>
+          <button class="step-nav-item" type="button" data-step="4">
+            <span class="step-num">4</span>
+            <span class="step-copy">
+              <span class="step-name">Voice &amp; Audio</span>
+              <span class="step-hint">Mic, TTS &amp; memory</span>
+            </span>
+          </button>
+          <button class="step-nav-item" type="button" data-step="5">
+            <span class="step-num">5</span>
+            <span class="step-copy">
+              <span class="step-name">Review &amp; Launch</span>
+              <span class="step-hint">Shortcuts &amp; start</span>
+            </span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <button id="btn-open-logs" class="sidebar-link" type="button">Open Logs Folder</button>
+          <span class="sidebar-meta">100% Local Bridge</span>
+        </div>
+      </aside>
+
+      <!-- Right Content Area -->
+      <main class="wizard-stage">
+        <div class="stage-scroll" id="stage-scroll">
+
+          <!-- STEP 1: Welcome & Profile -->
+          <section class="step-panel active" id="step-1" data-step-panel="1" aria-labelledby="step-1-heading">
+            <div class="step-header">
+              <div class="eyebrow">Step 1 of 5 · Welcome</div>
+              <div class="heading-row">
+                <h1 id="step-1-heading">Meet Yum</h1>
+                <span id="welcome-version-badge" class="version-pill large">v1.0.0</span>
+              </div>
+              <p class="step-lead">
+                Your monochrome desktop AI companion. Instant voice conversation, screen awareness,
+                local memory, and your choice of Gemini Live cloud or 100% private local Ollama.
+              </p>
+            </div>
+
+            <div class="feature-strip">
+              <div class="feature-chip">
+                <span class="chip-title">Dynamic Island HUD</span>
+                <span class="chip-sub">Floating click-through companion</span>
+              </div>
+              <div class="feature-chip">
+                <span class="chip-title">Dual AI Modes</span>
+                <span class="chip-sub">Cloud Live or Local Private</span>
+              </div>
+              <div class="feature-chip">
+                <span class="chip-title">Safety Gates</span>
+                <span class="chip-sub">Explicit approval for actions</span>
+              </div>
+            </div>
+
+            <div class="card-block">
+              <div class="field-group">
+                <label class="field-label" for="input-user-name">Your Name</label>
+                <input
+                  id="input-user-name"
+                  class="text-input"
+                  type="text"
+                  maxlength="64"
+                  placeholder="How should Yum address you? (e.g. Alex)"
+                  autocomplete="off"
+                />
+                <span class="field-help">Stored locally in your <code>.env</code> configuration.</span>
+              </div>
+
+              <div class="divider"></div>
+
+              <div class="toggle-row">
+                <div class="toggle-copy">
+                  <div class="toggle-title" id="autostart-toggle-title">Launch Yum when Windows starts</div>
+                  <div class="toggle-desc" id="autostart-toggle-desc">Automatically starts Yum silently in the background on sign-in.</div>
+                </div>
+                <label class="switch" aria-label="Launch Yum on system sign-in">
+                  <input id="toggle-autostart" type="checkbox" />
+                  <span class="switch-track"></span>
+                </label>
+              </div>
+            </div>
+          </section>
+
+          <!-- STEP 2: System Diagnostics -->
+          <section class="step-panel" id="step-2" data-step-panel="2" aria-labelledby="step-2-heading">
+            <div class="step-header header-with-action">
+              <div>
+                <div class="eyebrow">Step 2 of 5 · Environment</div>
+                <h1 id="step-2-heading">System Diagnostics</h1>
+                <p class="step-lead">Checking your Python runtime, packages, hardware acceleration, and local services.</p>
+              </div>
+              <button id="btn-rescan" class="btn btn-secondary btn-sm" type="button">
+                <span id="rescan-spinner" class="inline-spinner hidden" aria-hidden="true"></span>
+                <span id="rescan-label">Re-scan</span>
+              </button>
+            </div>
+
+            <div id="diag-grid" class="diag-grid" aria-live="polite">
+              <div class="diag-card" id="diag-python">
+                <div class="diag-top">
+                  <span class="diag-name">Python Runtime</span>
+                  <span class="status-badge pending" data-badge>Scanning</span>
+                </div>
+                <div class="diag-detail" data-detail>Checking executable...</div>
+              </div>
+
+              <div class="diag-card" id="diag-packages">
+                <div class="diag-top">
+                  <span class="diag-name">Core Packages</span>
+                  <span class="status-badge pending" data-badge>Scanning</span>
+                </div>
+                <div class="diag-detail" data-detail>Checking dependencies...</div>
+              </div>
+
+              <div class="diag-card" id="diag-gpu">
+                <div class="diag-top">
+                  <span class="diag-name">GPU / CUDA</span>
+                  <span class="status-badge pending" data-badge>Scanning</span>
+                </div>
+                <div class="diag-detail" data-detail>Inspecting compute device...</div>
+              </div>
+
+              <div class="diag-card" id="diag-ollama">
+                <div class="diag-top">
+                  <span class="diag-name">Ollama Local Server</span>
+                  <span class="status-badge pending" data-badge>Scanning</span>
+                </div>
+                <div class="diag-detail" data-detail>Probing 127.0.0.1:11434...</div>
+              </div>
+
+              <div class="diag-card" id="diag-kokoro">
+                <div class="diag-top">
+                  <span class="diag-name">Kokoro TTS Models</span>
+                  <span class="status-badge pending" data-badge>Scanning</span>
+                </div>
+                <div class="diag-detail" data-detail>Checking local voice assets...</div>
+              </div>
+
+              <div class="diag-card" id="diag-audio">
+                <div class="diag-top">
+                  <span class="diag-name">Audio &amp; Microphone</span>
+                  <span class="status-badge pending" data-badge>Scanning</span>
+                </div>
+                <div class="diag-detail" data-detail>Enumerating input devices...</div>
+              </div>
+            </div>
+
+            <!-- Optional Linux Desktop Helper Tools Card (shown only on Linux) -->
+            <div id="diag-linux-tools-box" class="linux-tools-card hidden" role="status" aria-live="polite">
+              <div class="linux-tools-top">
+                <span class="diag-name">Linux Desktop Tools (Optional)</span>
+                <span id="diag-linux-tools-badge" class="status-badge pending">Checking</span>
+              </div>
+              <div id="diag-linux-tools-pills" class="linux-tools-pills"></div>
+              <div class="subtle-note" id="diag-linux-tools-hint">Optional utilities for desktop window/media/volume/clipboard controls on Linux.</div>
+            </div>
+
+            <!-- Actionable Recovery Callout (hidden unless Python or Core Packages fail) -->
+            <div id="diag-recovery-box" class="callout callout-warn hidden" role="status" aria-live="polite">
+              <div class="callout-title" id="diag-recovery-title">Action Required</div>
+              <div class="callout-body" id="diag-recovery-body"></div>
+              <div class="callout-actions" id="diag-recovery-actions"></div>
+            </div>
+
+            <div id="diag-optional-note" class="subtle-note">
+              Ollama and Kokoro models are optional if you choose Gemini Live Cloud in the next step.
+            </div>
+          </section>
+
+          <!-- STEP 3: AI Brain (Provider) -->
+          <section class="step-panel" id="step-3" data-step-panel="3" aria-labelledby="step-3-heading">
+            <div class="step-header">
+              <div class="eyebrow">Step 3 of 5 · Intelligence</div>
+              <h1 id="step-3-heading">Choose Your AI Brain</h1>
+              <p class="step-lead">Pick cloud speed with Gemini Live or 100% offline privacy with local Ollama. You can switch anytime.</p>
+            </div>
+
+            <div class="provider-cards" role="radiogroup" aria-label="AI Provider">
+              <button
+                id="card-provider-gemini"
+                class="provider-card active"
+                type="button"
+                role="radio"
+                aria-checked="true"
+                data-provider-group="gemini"
+              >
+                <div class="provider-card-top">
+                  <span class="provider-title">Gemini Live</span>
+                  <span class="tag-pill solid">Recommended</span>
+                </div>
+                <p class="provider-desc">Real-time low-latency cloud voice &amp; vision. Instant setup with no GPU required.</p>
+              </button>
+
+              <button
+                id="card-provider-ollama"
+                class="provider-card"
+                type="button"
+                role="radio"
+                aria-checked="false"
+                data-provider-group="ollama"
+              >
+                <div class="provider-card-top">
+                  <span class="provider-title">Ollama Local</span>
+                  <span class="tag-pill">100% Private</span>
+                </div>
+                <p class="provider-desc">Runs completely offline on your machine with local Whisper STT &amp; Kokoro TTS.</p>
+              </button>
+            </div>
+
+            <!-- Gemini Configuration Panel -->
+            <div id="panel-gemini" class="card-block">
+              <div class="field-group">
+                <span class="field-label">Gemini Mode</span>
+                <div class="segmented" role="radiogroup" aria-label="Gemini mode">
+                  <button class="seg-btn active" type="button" data-gemini-mode="gemini_live" aria-pressed="true">
+                    Gemini Live (Real-Time Voice)
+                  </button>
+                  <button class="seg-btn" type="button" data-gemini-mode="gemini" aria-pressed="false">
+                    Gemini Standard (Text + TTS)
+                  </button>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <div class="label-row">
+                  <label class="field-label" for="input-gemini-key">Gemini API Key</label>
+                  <span id="gemini-key-saved-badge" class="status-badge ok hidden">Key Saved</span>
+                </div>
+                <div class="input-with-btn">
+                  <input
+                    id="input-gemini-key"
+                    class="text-input mono"
+                    type="password"
+                    placeholder="Paste your Gemini API key (AIza...)"
+                    autocomplete="off"
+                    spellcheck="false"
+                  />
+                  <button id="btn-toggle-key" class="btn btn-ghost btn-sm" type="button" aria-label="Show or hide API key">Show</button>
+                </div>
+                <div class="field-help-row">
+                  <span class="field-help">Stored strictly in local <code>.env</code>; never sent in URLs or logs.</span>
+                  <button id="btn-open-aistudio" class="text-link-btn" type="button">Get API key at Google AI Studio ↗</button>
+                </div>
+              </div>
+
+              <div class="two-col">
+                <div class="field-group">
+                  <label class="field-label" for="input-gemini-live-model">Live Voice Model</label>
+                  <input id="input-gemini-live-model" class="text-input mono" type="text" placeholder="gemini-4-live" autocomplete="off" />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="input-gemini-model">Standard / Tool Model</label>
+                  <input id="input-gemini-model" class="text-input mono" type="text" placeholder="gemini-3.5-flash-lite" autocomplete="off" />
+                </div>
+              </div>
+
+              <div class="test-row">
+                <button id="btn-test-gemini" class="btn btn-secondary btn-sm" type="button">Test Connection</button>
+                <div id="gemini-test-result" class="test-feedback" aria-live="polite"></div>
+              </div>
+            </div>
+
+            <!-- Ollama Configuration Panel -->
+            <div id="panel-ollama" class="card-block hidden">
+              <div class="field-group">
+                <label class="field-label" for="input-ollama-url">Ollama Chat API URL</label>
+                <div class="input-with-btn">
+                  <input
+                    id="input-ollama-url"
+                    class="text-input mono"
+                    type="text"
+                    placeholder="http://127.0.0.1:11434/api/chat"
+                    autocomplete="off"
+                  />
+                  <button id="btn-test-ollama" class="btn btn-secondary btn-sm" type="button">Test Ollama</button>
+                </div>
+                <div id="ollama-test-result" class="test-feedback" aria-live="polite"></div>
+              </div>
+
+              <div id="ollama-models-wrap" class="models-chip-wrap hidden">
+                <span class="field-label">Detected Local Models (click to use as Chat Model)</span>
+                <div id="ollama-models-list" class="models-chip-list"></div>
+              </div>
+
+              <div class="three-col">
+                <div class="field-group">
+                  <label class="field-label" for="input-ollama-model">Chat Model</label>
+                  <input id="input-ollama-model" class="text-input mono" type="text" list="ollama-model-options" placeholder="qwen3.5:9b" autocomplete="off" />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="input-ollama-vision">Vision Model</label>
+                  <input id="input-ollama-vision" class="text-input mono" type="text" list="ollama-model-options" placeholder="qwen3-vl:8b" autocomplete="off" />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="input-ollama-embed">Embedding Model</label>
+                  <input id="input-ollama-embed" class="text-input mono" type="text" list="ollama-model-options" placeholder="nomic-embed-text:latest" autocomplete="off" />
+                </div>
+              </div>
+              <datalist id="ollama-model-options"></datalist>
+
+              <div class="two-col">
+                <div class="field-group">
+                  <label class="field-label" for="select-whisper-size">Local Speech-to-Text (Whisper)</label>
+                  <select id="select-whisper-size" class="select-input">
+                    <option value="small.en">small.en (Fast, CPU/GPU friendly)</option>
+                    <option value="base.en">base.en (Ultra-lightweight)</option>
+                    <option value="medium.en">medium.en (Balanced accuracy)</option>
+                    <option value="distil-large-v3.5">distil-large-v3.5 (High accuracy, GPU recommended)</option>
+                    <option value="large-v3-turbo">large-v3-turbo (Multilingual, GPU)</option>
+                  </select>
+                  <span id="whisper-rec-hint" class="field-help">Auto-detects CUDA or CPU at runtime.</span>
+                </div>
+                <div class="field-group">
+                  <label class="field-label">Quick Pull Command</label>
+                  <div class="copy-cmd-box">
+                    <code id="ollama-pull-cmd">ollama pull qwen3.5:9b</code>
+                    <button id="btn-copy-pull" class="btn btn-ghost btn-xs" type="button">Copy</button>
+                  </div>
+                  <span class="field-help">Run in terminal if models aren't installed yet.</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- STEP 4: Voice, Audio & Wake Word -->
+          <section class="step-panel" id="step-4" data-step-panel="4" aria-labelledby="step-4-heading">
+            <div class="step-header">
+              <div class="eyebrow">Step 4 of 5 · Voice &amp; Presence</div>
+              <h1 id="step-4-heading">Voice, Audio &amp; Wake Word</h1>
+              <p class="step-lead">Configure your microphone, speech synthesis engine, hands-free wake word, and local memory.</p>
+            </div>
+
+            <div class="card-block">
+              <div class="toggle-row">
+                <div class="toggle-copy">
+                  <div class="toggle-title">Enable Microphone</div>
+                  <div class="toggle-desc">Allow voice input via hotkeys or wake word. Turn off for text-only mode.</div>
+                </div>
+                <label class="switch" aria-label="Enable Microphone">
+                  <input id="toggle-mic-enabled" type="checkbox" checked />
+                  <span class="switch-track"></span>
+                </label>
+              </div>
+
+              <div class="field-group" id="mic-device-group">
+                <label class="field-label" for="select-mic-device">Input Microphone Device</label>
+                <select id="select-mic-device" class="select-input">
+                  <option value="">System Default</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="card-block">
+              <div class="field-group">
+                <span class="field-label">Text-to-Speech Engine</span>
+                <div class="segmented" role="radiogroup" aria-label="TTS Provider">
+                  <button class="seg-btn active" type="button" data-tts-provider="gemini" aria-pressed="true">Gemini Voice</button>
+                  <button class="seg-btn" type="button" data-tts-provider="kokoro" aria-pressed="false">Kokoro (Local HD)</button>
+                  <button class="seg-btn" type="button" data-tts-provider="edge" aria-pressed="false">Edge TTS (Free)</button>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="select-tts-voice">Voice Preset</label>
+                <select id="select-tts-voice" class="select-input"></select>
+              </div>
+
+              <!-- Kokoro Download Helper -->
+              <div id="kokoro-download-card" class="kokoro-box hidden">
+                <div class="kokoro-top">
+                  <div>
+                    <div class="kokoro-title" id="kokoro-status-title">Kokoro Local Neural Models</div>
+                    <div class="kokoro-desc" id="kokoro-status-desc">Required for offline high-definition voice (~354 MB).</div>
+                  </div>
+                  <button id="btn-download-kokoro" class="btn btn-primary btn-sm" type="button">Download Kokoro Models (~354 MB)</button>
+                </div>
+                <div id="kokoro-progress-wrap" class="progress-wrap hidden" aria-live="polite">
+                  <div class="progress-track">
+                    <div id="kokoro-progress-bar" class="progress-fill" style="width: 0%;"></div>
+                  </div>
+                  <div class="progress-meta">
+                    <span id="kokoro-progress-file">Preparing download...</span>
+                    <span id="kokoro-progress-pct">0%</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-block">
+              <div class="toggle-row">
+                <div class="toggle-copy">
+                  <div class="toggle-title">"Hey Yum" Wake Word</div>
+                  <div class="toggle-desc" id="oww-desc">Hands-free local OpenWakeWord detection running offline.</div>
+                </div>
+                <label class="switch" aria-label="Enable Hey Yum wake word">
+                  <input id="toggle-oww-enabled" type="checkbox" checked />
+                  <span class="switch-track"></span>
+                </label>
+              </div>
+
+              <div class="divider"></div>
+
+              <div class="toggle-row">
+                <div class="toggle-copy">
+                  <div class="toggle-title">Semantic Memory</div>
+                  <div class="toggle-desc">Remembers your preferences and facts privately in a local SQLite database.</div>
+                </div>
+                <label class="switch" aria-label="Enable Semantic Memory">
+                  <input id="toggle-memory-enabled" type="checkbox" checked />
+                  <span class="switch-track"></span>
+                </label>
+              </div>
+            </div>
+          </section>
+
+          <!-- STEP 5: Shortcuts & Launch -->
+          <section class="step-panel" id="step-5" data-step-panel="5" aria-labelledby="step-5-heading">
+            <div class="step-header">
+              <div class="eyebrow">Step 5 of 5 · Ready</div>
+              <h1 id="step-5-heading">Shortcuts &amp; Launch</h1>
+              <p class="step-lead">Review your setup and learn Yum's global shortcuts. Right-click Yum's face anytime for History, To-Dos, Memory, and Settings.</p>
+            </div>
+
+            <div class="shortcuts-grid">
+              <div class="shortcut-card">
+                <div class="kbd-combo"><kbd id="shortcut-wake-mod">Win</kbd><span>+</span><kbd>Alt</kbd></div>
+                <div class="shortcut-label">Wake Yum Anywhere</div>
+              </div>
+              <div class="shortcut-card">
+                <div class="kbd-combo"><kbd>Alt</kbd><span>+</span><kbd>Y</kbd></div>
+                <div class="shortcut-label">Wake &amp; Listen</div>
+              </div>
+              <div class="shortcut-card">
+                <div class="kbd-combo"><kbd>Ctrl</kbd><span>+</span><kbd>Shift</kbd><span>+</span><kbd>Space</kbd></div>
+                <div class="shortcut-label">Summon Quick Chat</div>
+              </div>
+              <div class="shortcut-card">
+                <div class="kbd-combo"><kbd>Ctrl</kbd><span>+</span><kbd>Shift</kbd><span>+</span><kbd>A</kbd></div>
+                <div class="shortcut-label">Drag Box to Ask Screen</div>
+              </div>
+            </div>
+
+            <div class="card-block">
+              <div class="review-header">Configuration Summary</div>
+              <dl class="review-list" id="review-summary-list">
+                <div class="review-row"><dt>Profile</dt><dd id="rev-profile">—</dd></div>
+                <div class="review-row"><dt>AI Brain</dt><dd id="rev-brain">—</dd></div>
+                <div class="review-row"><dt>Voice / TTS</dt><dd id="rev-voice">—</dd></div>
+                <div class="review-row"><dt>Microphone</dt><dd id="rev-mic">—</dd></div>
+                <div class="review-row"><dt>Wake Word &amp; Memory</dt><dd id="rev-features">—</dd></div>
+                <div class="review-row"><dt id="rev-autostart-label">Windows Auto-Start</dt><dd id="rev-autostart">—</dd></div>
+              </dl>
+            </div>
+
+            <div id="save-error-banner" class="callout callout-error hidden" role="alert"></div>
+          </section>
+
+        </div>
+
+        <!-- Pinned Bottom Navigation Bar -->
+        <footer class="stage-footer">
+          <div class="footer-left">
+            <button id="btn-back" class="btn btn-ghost hidden" type="button">← Back</button>
+            <button id="btn-skip" class="btn btn-ghost hidden" type="button">Skip for Now</button>
+          </div>
+          <div class="footer-right">
+            <span id="footer-step-count" class="step-counter">Step 1 of 5</span>
+            <button id="btn-next" class="btn btn-primary" type="button">Continue →</button>
+            <button id="btn-launch" class="btn btn-primary hidden" type="button">
+              <span id="launch-spinner" class="inline-spinner dark hidden" aria-hidden="true"></span>
+              <span id="launch-label">Save &amp; Launch Yum</span>
+            </button>
+          </div>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <script src="wizard.js"></script>
+</body>
+</html>

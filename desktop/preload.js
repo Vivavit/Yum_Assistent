@@ -1,0 +1,25 @@
+const { contextBridge, ipcRenderer } = require('electron');
+
+contextBridge.exposeInMainWorld('electronAPI', {
+  resizeWindow: (dimensions) => ipcRenderer.send('resize-window', dimensions),
+  moveWindowBy: (dx, dy) => ipcRenderer.send('move-window-by', { dx, dy }),
+  saveWindowPos: () => ipcRenderer.send('save-window-pos'),
+  setIgnoreMouseEvents: (ignore) => ipcRenderer.send('set-ignore-mouse-events', ignore),
+  resetNotchPosition: () => ipcRenderer.send('reset-notch-position'),
+  minimizeWindow: () => ipcRenderer.send('minimize-window'),
+  hideWindow: () => ipcRenderer.send('hide-window'),
+  closeApp: () => ipcRenderer.send('close-app'),
+  getAutostartStatus: () => ipcRenderer.invoke('get-autostart-status'),
+  toggleAutostart: () => ipcRenderer.invoke('toggle-autostart'),
+  getBridgeToken: () => ipcRenderer.invoke('get-bridge-token'),
+  getAppVersion: () => ipcRenderer.invoke('get-app-version'),
+  openSetupWizard: () => ipcRenderer.invoke('open-setup-wizard'),
+  restartEngine: () => ipcRenderer.invoke('restart-engine'),
+  openLogsFolder: () => ipcRenderer.invoke('open-logs-folder'),
+  getEngineStatus: () => ipcRenderer.invoke('get-engine-status'),
+  sendOverlayCommand: (cmd) => ipcRenderer.send('overlay-command', cmd),
+  onToggleQuickChat: (callback) => ipcRenderer.on('toggle-quick-chat', () => callback()),
+  onTriggerWake: (callback) => ipcRenderer.on('trigger-wake', () => callback()),
+  onAreaAsk: (cb) => ipcRenderer.on('area-ask', (_e, rect) => cb(rect)),
+  onEngineStatus: (cb) => ipcRenderer.on('engine-status-changed', (_e, status) => cb(status)),
+});

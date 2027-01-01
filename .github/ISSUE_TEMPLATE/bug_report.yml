@@ -1,0 +1,55 @@
+name: Bug Report
+description: Report a crash, bug, or unexpected behavior in Yum AI Companion.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug! **Do not paste API keys, tokens, or personal data.**
+        For security vulnerabilities, use **Security → Advisories → Report a vulnerability** instead.
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Clear description of the bug and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Launch Yum with ...
+        2. Say / click ...
+        3. See error ...
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating System
+      options:
+        - Windows 11
+        - Windows 10
+        - Linux (Ubuntu / Debian)
+        - Linux (Fedora)
+        - Linux (Arch)
+        - Linux (Other)
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: AI Mode
+      options:
+        - gemini_live
+        - gemini
+        - ollama
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs (scrub any secrets first)
+      description: Paste relevant lines from logs/yum_engine.log if applicable.
+      render: text

@@ -1,0 +1,1887 @@
+/* ==========================================================================
+   YUM AI — Pure Black & White Cute Face Companion Design System
+   100% Monochrome (#000000 & #FFFFFF) — Zero Color Clutter
+   ========================================================================== */
+
+:root {
+  --bg-black: #000000;
+  --bg-elevated: #0a0a0a;
+  --bg-surface: rgba(255, 255, 255, 0.07);
+  --bg-surface-hover: rgba(255, 255, 255, 0.16);
+  --bg-input: rgba(255, 255, 255, 0.08);
+
+  --border-subtle: rgba(255, 255, 255, 0.22);
+  --border-strong: rgba(255, 255, 255, 0.65);
+  --border-white: #FFFFFF;
+
+  --text-primary: #FFFFFF;
+  --text-secondary: rgba(255, 255, 255, 0.78);
+  --text-muted: rgba(255, 255, 255, 0.58);
+
+  --font-sans: 'Segoe Print', 'Comic Neue', 'Bradley Hand', 'Chalkboard SE', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'SF Mono', 'JetBrains Mono', Consolas, monospace;
+
+  --sketch-pill: 24px 18px 26px 17px / 18px 24px 17px 22px;
+  --sketch-shadow: 0 12px 32px rgba(0, 0, 0, 0.92), 3px 4px 0 rgba(255, 255, 255, 0.22);
+
+  --spring-expand: cubic-bezier(0.22, 1, 0.36, 1);
+  --spring-bounce: cubic-bezier(0.34, 1.45, 0.64, 1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent !important;
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 6px;
+}
+
+/* ==========================================================================
+   1. Permanent Floating Circle Face (.island-pill) + Floating Apple Bubble
+   ========================================================================== */
+
+.island-container {
+  position: relative;
+  margin-top: 0;
+  width: auto;
+  height: auto;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  overflow: visible;
+  z-index: 10;
+}
+
+/* Always-circular hand-drawn Yum companion orb (never morphs into a rectangle) */
+.island-pill {
+  width: 86px;
+  height: 86px;
+  min-width: 86px;
+  min-height: 86px;
+  padding: 0;
+  background: transparent;
+  border-radius: 53% 47% 55% 45% / 46% 54% 45% 55%;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  cursor: grab;
+  filter: drop-shadow(3px 4px 0 rgba(30, 27, 24, 0.25));
+  transition: transform 0.28s var(--spring-bounce), filter 0.25s ease;
+  z-index: 3;
+}
+
+.orb-sketch-ring {
+  position: absolute;
+  inset: -2px;
+  width: calc(100% + 4px);
+  height: calc(100% + 4px);
+  pointer-events: none;
+  z-index: 0;
+  filter: url(#sketch-wobble);
+}
+
+.yum-face-stage {
+  position: relative;
+  z-index: 2;
+}
+
+.island-pill:active {
+  cursor: grabbing;
+}
+
+.island-container:hover .island-pill,
+.island-container.is-hovered .island-pill {
+  transform: scale(1.04) rotate(-1.5deg);
+  filter: drop-shadow(4px 5px 0 rgba(30, 27, 24, 0.35));
+}
+
+/* Active Voice States: Playful Hand-Drawn Ink Halos on the Circle Orb */
+.island-container.state-listening .island-pill {
+  animation: listenHaloPulse 1.4s ease-in-out infinite;
+}
+
+.island-container.state-listening.has-voice-signal .island-pill {
+  animation: listenHaloActive 0.65s ease-in-out infinite;
+}
+
+.island-container .yum-face-svg {
+  width: 66px;
+  height: 42px;
+}
+
+@keyframes listenHaloPulse {
+  0%, 100% {
+    transform: scale(1) rotate(-1deg);
+    filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.35)) drop-shadow(0 8px 20px rgba(0, 0, 0, 0.9));
+  }
+  50% {
+    transform: scale(1.05) rotate(1.5deg);
+    filter: drop-shadow(0 0 14px rgba(255, 255, 255, 0.8)) drop-shadow(0 8px 22px rgba(0, 0, 0, 0.9));
+  }
+}
+
+@keyframes listenHaloActive {
+  0%, 100% {
+    transform: scale(1.03) rotate(-1.5deg);
+    filter: drop-shadow(0 0 14px rgba(255, 255, 255, 0.85)) drop-shadow(0 8px 22px rgba(0, 0, 0, 0.95));
+  }
+  50% {
+    transform: scale(1.08) rotate(1.5deg);
+    filter: drop-shadow(0 0 22px #FFFFFF) drop-shadow(0 8px 24px rgba(0, 0, 0, 0.95));
+  }
+}
+
+.island-container.state-thinking .island-pill,
+.island-container.state-transcribing .island-pill,
+.island-container.state-executing_tool .island-pill {
+  animation: thinkBorderShimmer 1.5s ease-in-out infinite;
+}
+
+@keyframes thinkBorderShimmer {
+  0%, 100% {
+    transform: rotate(-2deg);
+    filter: drop-shadow(2px 3px 0 rgba(30, 27, 24, 0.3));
+  }
+  50% {
+    transform: rotate(2deg) translateY(-2px);
+    filter: drop-shadow(4px 5px 0 rgba(30, 27, 24, 0.42));
+  }
+}
+
+.island-container.state-speaking .island-pill {
+  animation: speakBobble 0.9s ease-in-out infinite;
+}
+
+@keyframes speakBobble {
+  0%, 100% { transform: scale(1, 1) rotate(-0.8deg); }
+  50% { transform: scale(1.04, 0.97) rotate(0.8deg); }
+}
+
+/* Mic Disconnected / Silent / Offline Alert Cue */
+.island-container.mic-disconnected .orb-sketch-ring path,
+.island-container.mic-silent .orb-sketch-ring path,
+.island-container.is-offline .orb-sketch-ring path {
+  stroke-dasharray: 5 4;
+}
+
+.island-container.is-expanded {
+  width: 344px;
+}
+
+/* ==========================================================================
+   2. Yum's Face Box Stage (.island-pill & .yum-face-svg)
+   ========================================================================== */
+
+.island-container.state-listening .island-pill,
+.island-container.state-thinking .island-pill,
+.island-container.state-transcribing .island-pill,
+.island-container.state-executing_tool .island-pill,
+.island-container.state-speaking .island-pill,
+.island-container.mic-disconnected .island-pill,
+.island-container.mic-silent .island-pill,
+.island-container.is-offline .island-pill {
+  padding-bottom: 6px;
+}
+
+.pill-bottom-hud {
+  position: absolute;
+  bottom: 7px;
+  left: 10px;
+  right: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.mic-eq {
+  display: none;
+  align-items: flex-end;
+  gap: 2px;
+  height: 9px;
+}
+
+.island-container.state-listening .mic-eq,
+.island-container.state-speaking .mic-eq {
+  display: flex;
+}
+
+.mic-bar {
+  width: 2px;
+  height: 8px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  transform-origin: bottom center;
+  transform: scaleY(0.25);
+  opacity: 0.85;
+  transition: transform 0.06s linear;
+}
+
+.face-status-badge {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  white-space: nowrap;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.face-status-badge:empty {
+  display: none;
+}
+
+.island-container.state-listening.has-voice-signal .face-status-badge {
+  background: #FFFFFF;
+  color: #000000;
+  border-color: #FFFFFF;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.7);
+}
+
+.island-container.mic-disconnected .face-status-badge,
+.island-container.mic-silent .face-status-badge {
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.78);
+  border-color: rgba(255, 255, 255, 0.34);
+}
+
+.yum-face-stage {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.avatar-ring {
+  position: relative;
+  width: 96px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.25s var(--spring-bounce);
+}
+
+.yum-face-svg {
+  width: 96px;
+  height: 52px;
+  overflow: visible;
+  display: block;
+}
+
+/* Smooth Transform Origins for Face Parts */
+.face-root {
+  transform-origin: 60px 34px;
+  animation: faceIdleBreath 3.8s ease-in-out infinite;
+}
+
+.ears-layer {
+  transform-origin: 60px 15px;
+  transition: transform 0.14s ease-out;
+}
+
+.ear-left-wrap {
+  transform-origin: 46px 15px;
+  animation: earIdleLeft 5.2s ease-in-out infinite;
+}
+
+.ear-right-wrap {
+  transform-origin: 74px 15px;
+  animation: earIdleRight 5.2s ease-in-out infinite;
+}
+
+.eyes-normal {
+  transform-origin: 60px 33px;
+  transition: transform 0.12s ease-out, opacity 0.15s ease;
+}
+
+.eye-left-wrap {
+  transform-origin: 36px 34px;
+}
+
+.eye-right-wrap {
+  transform-origin: 84px 34px;
+}
+
+.yum-eye {
+  transform-origin: center bottom;
+  transition: transform 0.14s ease;
+}
+
+.eye-pupil {
+  transition: transform 0.1s ease-out;
+}
+
+.eye-glint {
+  pointer-events: none;
+}
+
+.listen-waves {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+}
+
+.listen-wave {
+  transform-origin: 60px 34px;
+}
+
+.thinking-cues {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+}
+
+.think-dot {
+  transform-origin: center center;
+}
+
+.eyes-happy {
+  opacity: 0;
+  transform: scale(0.85);
+  transform-origin: 60px 33px;
+  transition: opacity 0.16s ease, transform 0.22s var(--spring-bounce);
+  pointer-events: none;
+}
+
+.mouth-layer {
+  transform-origin: 60px 51px;
+  transition: transform 0.12s ease-out;
+}
+
+.visage-mouth-wave {
+  transform-origin: 60px 51px;
+  transition: stroke-width 0.1s ease;
+}
+
+/* --- Idle Breathing & Ear Wiggles --- */
+@keyframes faceIdleBreath {
+  0%, 100% {
+    transform: translateY(0px) scale(1, 1);
+  }
+  50% {
+    transform: translateY(-1.4px) scale(1.015, 0.985);
+  }
+}
+
+@keyframes earIdleLeft {
+  0%, 76%, 100% { transform: rotate(0deg) translateY(0); }
+  80% { transform: rotate(-10deg) translateY(-1.5px); }
+  85% { transform: rotate(5deg) translateY(0.5px); }
+  90% { transform: rotate(-6deg) translateY(-1px); }
+}
+
+@keyframes earIdleRight {
+  0%, 76%, 100% { transform: rotate(0deg) translateY(0); }
+  81% { transform: rotate(10deg) translateY(-1.5px); }
+  86% { transform: rotate(-5deg) translateY(0.5px); }
+  91% { transform: rotate(6deg) translateY(-1px); }
+}
+
+/* --- Natural Blink Class (Triggered by JS Timer) --- */
+.avatar-ring.is-blinking .eye-left-wrap,
+.avatar-ring.is-blinking .eye-right-wrap {
+  transform: scaleY(0.08) translateY(3px);
+}
+
+.avatar-ring.is-blinking .ear-left-wrap {
+  transform: translateY(1.5px) rotate(-4deg);
+}
+
+.avatar-ring.is-blinking .ear-right-wrap {
+  transform: translateY(1.5px) rotate(4deg);
+}
+
+/* --- Ear Wiggle Class (Triggered on Hover or Random Twitch) --- */
+.avatar-ring.ear-wiggle .ear-left-wrap {
+  animation: earQuickWiggleL 0.48s var(--spring-bounce);
+}
+
+.avatar-ring.ear-wiggle .ear-right-wrap {
+  animation: earQuickWiggleR 0.48s var(--spring-bounce);
+}
+
+@keyframes earQuickWiggleL {
+  0%, 100% { transform: rotate(0deg) translateY(0); }
+  30% { transform: rotate(-18deg) translateY(-3px) scale(1.08); }
+  65% { transform: rotate(9deg) translateY(1px); }
+}
+
+@keyframes earQuickWiggleR {
+  0%, 100% { transform: rotate(0deg) translateY(0); }
+  30% { transform: rotate(18deg) translateY(-3px) scale(1.08); }
+  65% { transform: rotate(-9deg) translateY(1px); }
+}
+
+/* --- Poke / Single-Click Squish & Happy (^ ^) Eyes --- */
+.avatar-ring.core-poke .face-root,
+.avatar-ring.kirby-poke .face-root {
+  animation: facePokeSquish 0.62s var(--spring-bounce) !important;
+}
+
+.avatar-ring.core-poke .eyes-normal,
+.avatar-ring.kirby-poke .eyes-normal {
+  opacity: 0;
+  transform: scale(0.75);
+}
+
+.avatar-ring.core-poke .eyes-happy,
+.avatar-ring.kirby-poke .eyes-happy {
+  opacity: 1;
+  transform: scale(1.05);
+}
+
+.avatar-ring.core-poke .ear-left-wrap,
+.avatar-ring.kirby-poke .ear-left-wrap {
+  animation: earQuickWiggleL 0.55s var(--spring-bounce) !important;
+}
+
+.avatar-ring.core-poke .ear-right-wrap,
+.avatar-ring.kirby-poke .ear-right-wrap {
+  animation: earQuickWiggleR 0.55s var(--spring-bounce) !important;
+}
+
+@keyframes facePokeSquish {
+  0% { transform: scale(1, 1) translateY(0); }
+  22% { transform: scale(1.22, 0.76) translateY(4px); }
+  50% { transform: scale(0.9, 1.16) translateY(-5px); }
+  75% { transform: scale(1.06, 0.95) translateY(1px); }
+  100% { transform: scale(1, 1) translateY(0); }
+}
+
+/* --- Listening State: Wide Attentive Eyes, Soundwaves & Voice-Reactive Scale --- */
+.state-listening .face-root {
+  animation: none;
+  transform: scale(calc(1 + var(--audio-energy, 0) * 0.14));
+  transition: transform 0.08s ease-out;
+}
+
+.state-listening .eye-left-wrap,
+.state-listening .eye-right-wrap {
+  transform: scale(1.08, 1.12) translateY(-1px);
+}
+
+.state-listening .listen-waves {
+  opacity: 1;
+}
+
+.state-listening .wave-l1,
+.state-listening .wave-r1 {
+  animation: listenWaveInner 1.1s ease-out infinite;
+}
+
+.state-listening .wave-l2,
+.state-listening .wave-r2 {
+  animation: listenWaveOuter 1.1s ease-out infinite 0.22s;
+}
+
+.state-listening.has-voice-signal .wave-l1,
+.state-listening.has-voice-signal .wave-r1 {
+  animation-duration: 0.65s;
+}
+
+.state-listening.has-voice-signal .wave-l2,
+.state-listening.has-voice-signal .wave-r2 {
+  animation-duration: 0.65s;
+}
+
+@keyframes listenWaveInner {
+  0% { opacity: 0.25; transform: scale(0.95); }
+  45% { opacity: 1; transform: scale(1.04); }
+  100% { opacity: 0.2; transform: scale(1.1); }
+}
+
+@keyframes listenWaveOuter {
+  0% { opacity: 0.12; transform: scale(0.94); }
+  50% { opacity: 0.85; transform: scale(1.06); }
+  100% { opacity: 0.08; transform: scale(1.14); }
+}
+
+.state-listening .ear-left-wrap {
+  animation: earListenPerkL 0.9s ease-in-out infinite alternate !important;
+}
+
+.state-listening .ear-right-wrap {
+  animation: earListenPerkR 0.9s ease-in-out infinite alternate !important;
+}
+
+@keyframes earListenPerkL {
+  0% { transform: translateY(-2.5px) rotate(-8deg) scale(1.06); }
+  100% { transform: translateY(-4.5px) rotate(-14deg) scale(1.12); }
+}
+
+@keyframes earListenPerkR {
+  0% { transform: translateY(-2.5px) rotate(8deg) scale(1.06); }
+  100% { transform: translateY(-4.5px) rotate(14deg) scale(1.12); }
+}
+
+/* --- Thinking / Tool State: Cute Head-Tilt, Bouncing Dots & Scanning Eyes --- */
+.state-thinking .face-root,
+.state-transcribing .face-root,
+.state-executing_tool .face-root {
+  animation: headThinkTilt 2.2s ease-in-out infinite;
+}
+
+@keyframes headThinkTilt {
+  0%, 100% { transform: rotate(0deg) translateY(0px); }
+  30% { transform: rotate(-5.5deg) translateY(-1.5px); }
+  70% { transform: rotate(4.5deg) translateY(-1px); }
+}
+
+.state-thinking .thinking-cues,
+.state-transcribing .thinking-cues,
+.state-executing_tool .thinking-cues {
+  opacity: 1;
+}
+
+.state-thinking .think-dot.d1,
+.state-transcribing .think-dot.d1,
+.state-executing_tool .think-dot.d1 {
+  animation: thinkDotBounce 1.05s ease-in-out infinite 0s;
+}
+
+.state-thinking .think-dot.d2,
+.state-transcribing .think-dot.d2,
+.state-executing_tool .think-dot.d2 {
+  animation: thinkDotBounce 1.05s ease-in-out infinite 0.18s;
+}
+
+.state-thinking .think-dot.d3,
+.state-transcribing .think-dot.d3,
+.state-executing_tool .think-dot.d3 {
+  animation: thinkDotBounce 1.05s ease-in-out infinite 0.36s;
+}
+
+@keyframes thinkDotBounce {
+  0%, 60%, 100% { transform: translateY(0px) scale(0.88); opacity: 0.55; }
+  30% { transform: translateY(-3.2px) scale(1.18); opacity: 1; }
+}
+
+.state-thinking .eyes-normal,
+.state-transcribing .eyes-normal,
+.state-executing_tool .eyes-normal {
+  animation: eyesThinkingLook 1.6s ease-in-out infinite alternate;
+}
+
+.state-thinking .ear-left-wrap,
+.state-transcribing .ear-left-wrap,
+.state-executing_tool .ear-left-wrap {
+  animation: earThinkAltL 0.8s ease-in-out infinite alternate !important;
+}
+
+.state-thinking .ear-right-wrap,
+.state-transcribing .ear-right-wrap,
+.state-executing_tool .ear-right-wrap {
+  animation: earThinkAltR 0.8s ease-in-out infinite alternate !important;
+}
+
+@keyframes eyesThinkingLook {
+  0% { transform: translate(-3.5px, -2.5px) scale(0.96); }
+  50% { transform: translate(0px, -3.5px) scale(0.98); }
+  100% { transform: translate(3.5px, -2.5px) scale(0.96); }
+}
+
+@keyframes earThinkAltL {
+  0% { transform: translateY(-3px) rotate(-12deg); }
+  100% { transform: translateY(1.5px) rotate(4deg); }
+}
+
+@keyframes earThinkAltR {
+  0% { transform: translateY(1.5px) rotate(-4deg); }
+  100% { transform: translateY(-3px) rotate(12deg); }
+}
+
+/* --- Speaking State: Bouncy Expressive Face & Reactive Ear Bob --- */
+.state-speaking .face-root {
+  animation: faceSpeakingBounce 0.42s ease-in-out infinite alternate;
+}
+
+.state-speaking .ears-layer {
+  transform: translateY(calc(var(--audio-energy, 0) * -4.5px));
+}
+
+@keyframes faceSpeakingBounce {
+  0% { transform: translateY(0.5px) scale(1.03, 0.97); }
+  100% { transform: translateY(-2px) scale(0.98, 1.04); }
+}
+
+/* --- Waking Alert Pop (.is-waking) --- */
+.avatar-ring.is-waking {
+  animation: wakeAlertPop 0.45s var(--spring-bounce) forwards;
+}
+
+.avatar-ring.is-waking .ear-left-wrap {
+  transform: translateY(-4px) rotate(-16deg) scale(1.14) !important;
+}
+
+.avatar-ring.is-waking .ear-right-wrap {
+  transform: translateY(-4px) rotate(16deg) scale(1.14) !important;
+}
+
+@keyframes wakeAlertPop {
+  0% { transform: scale(1, 1); }
+  30% { transform: scale(1.12, 0.9); }
+  65% { transform: scale(0.96, 1.1); }
+  100% { transform: scale(1, 1); }
+}
+
+/* --- Task / Tool Completion Delight (.is-happy-done) --- */
+.avatar-ring.is-happy-done .eyes-normal {
+  opacity: 0;
+  transform: scale(0.75);
+}
+
+.avatar-ring.is-happy-done .eyes-happy {
+  opacity: 1;
+  transform: scale(1.06);
+}
+
+.avatar-ring.is-happy-done .face-root {
+  animation: happyDoneBounce 0.65s var(--spring-bounce) !important;
+}
+
+.avatar-ring.is-happy-done .ear-left-wrap {
+  animation: earQuickWiggleL 0.55s var(--spring-bounce) !important;
+}
+
+.avatar-ring.is-happy-done .ear-right-wrap {
+  animation: earQuickWiggleR 0.55s var(--spring-bounce) !important;
+}
+
+@keyframes happyDoneBounce {
+  0% { transform: scale(1, 1) translateY(0); }
+  28% { transform: scale(1.14, 0.88) translateY(2px); }
+  60% { transform: scale(0.95, 1.1) translateY(-4px); }
+  100% { transform: scale(1, 1) translateY(0); }
+}
+
+/* --- Idle Mic Silent / Disconnected Drooped-Ear Cue --- */
+.island-container.state-idle.mic-disconnected .ear-left-wrap,
+.island-container.state-idle.mic-silent .ear-left-wrap {
+  transform: translateY(2.5px) rotate(-12deg);
+  animation: none !important;
+}
+
+.island-container.state-idle.mic-disconnected .ear-right-wrap,
+.island-container.state-idle.mic-silent .ear-right-wrap {
+  transform: translateY(2.5px) rotate(12deg);
+  animation: none !important;
+}
+
+.island-container.state-idle.mic-disconnected .eye-left-wrap,
+.island-container.state-idle.mic-silent .eye-left-wrap,
+.island-container.state-idle.mic-disconnected .eye-right-wrap,
+.island-container.state-idle.mic-silent .eye-right-wrap {
+  transform: scaleY(0.72) translateY(2px);
+}
+
+/* --- Sleepy & Yawning State (When Idle for a Long Time) --- */
+.avatar-ring.is-yawning .eye-left-wrap,
+.avatar-ring.is-yawning .eye-right-wrap {
+  transform: scaleY(0.18) translateY(3px) !important;
+  transition: transform 0.45s ease-in-out;
+}
+
+.avatar-ring.is-yawning .ear-left-wrap {
+  transform: translateY(-3px) rotate(-15deg) !important;
+  transition: transform 0.45s ease-in-out;
+}
+
+.avatar-ring.is-yawning .ear-right-wrap {
+  transform: translateY(-3px) rotate(15deg) !important;
+  transition: transform 0.45s ease-in-out;
+}
+
+.avatar-ring.is-sleepy .eye-left-wrap,
+.avatar-ring.is-sleepy .eye-right-wrap {
+  transform: scaleY(0.22) translateY(4px) !important;
+  transition: transform 0.6s ease-in-out;
+}
+
+.avatar-ring.is-sleepy .ear-left-wrap {
+  transform: translateY(2.5px) rotate(-10deg) !important;
+  animation: none !important;
+}
+
+.avatar-ring.is-sleepy .ear-right-wrap {
+  transform: translateY(2.5px) rotate(10deg) !important;
+  animation: none !important;
+}
+
+.avatar-ring.is-sleepy .face-root {
+  animation: sleepySlowBreath 4.6s ease-in-out infinite !important;
+}
+
+@keyframes sleepySlowBreath {
+  0%, 100% { transform: translateY(1px) scale(1, 0.97); }
+  50% { transform: translateY(-1px) scale(1.02, 1.01); }
+}
+
+/* Cute Monochrome Sleepy Zzz Floating Characters */
+.sleep-zzz-container {
+  position: absolute;
+  top: 2px;
+  right: 4px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: 6;
+}
+
+.avatar-ring.is-sleepy .sleep-zzz-container {
+  opacity: 1;
+}
+
+.zzz-char {
+  position: absolute;
+  color: #FFFFFF;
+  font-weight: 800;
+  font-family: var(--font-sans);
+  opacity: 0;
+}
+
+.avatar-ring.is-sleepy .zzz-char.z1 {
+  font-size: 11px;
+  right: 4px;
+  top: 4px;
+  animation: zzzFloat 2.8s ease-in-out infinite;
+}
+
+.avatar-ring.is-sleepy .zzz-char.z2 {
+  font-size: 11px;
+  right: -2px;
+  top: -2px;
+  animation: zzzFloat 2.8s ease-in-out infinite 1.4s;
+}
+
+@keyframes zzzFloat {
+  0% { transform: translate(0, 4px) scale(0.7); opacity: 0; }
+  40% { opacity: 0.85; }
+  100% { transform: translate(6px, -10px) scale(1.1); opacity: 0; }
+}
+
+/* Monochrome Poke Particle Burst */
+.particle-burst-container {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.burst-particle {
+  position: absolute;
+  pointer-events: none;
+  line-height: 1;
+  color: #FFFFFF !important;
+  animation: burstParticleFly 0.58s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes burstParticleFly {
+  0% {
+    transform: translate(0, 0) scale(0.4);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--dx, 20px), var(--dy, -20px)) scale(1.1);
+    opacity: 0;
+  }
+}
+
+/* ==========================================================================
+   3. Expandable Monochrome Panels (.notch-body, Speech Bubble, Input, Menu)
+   ========================================================================== */
+
+.notch-body {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  overflow: visible;
+  position: relative;
+  z-index: 2;
+}
+
+@keyframes sectionReveal {
+  0% { opacity: 0; transform: translateY(-6px) scale(0.96); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Quick Prompt Input Row (Floating Pill Bubble) */
+.island-input-bar {
+  width: 332px;
+  padding: 8px 10px 8px 12px;
+  background: #0a0a0a;
+  border: 1.5px solid rgba(255, 255, 255, 0.28);
+  border-radius: 22px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.88);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  animation: sectionReveal 0.22s var(--spring-expand);
+}
+
+.prompt-input {
+  flex: 1;
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 7px 11px;
+  font-size: 12px;
+  color: #FFFFFF;
+  outline: none;
+  font-family: var(--font-sans);
+}
+
+.prompt-input:focus {
+  border-color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.prompt-input::placeholder {
+  color: var(--text-muted);
+}
+
+.send-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  color: #000000;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.18s var(--spring-bounce);
+}
+
+.send-btn:hover {
+  transform: scale(1.08);
+}
+
+/* Tool Execution & Confirmation Banner (Floating Bubble) */
+.step-banner {
+  width: 332px;
+  padding: 9px 13px;
+  background: #0a0a0a;
+  border: 1.5px solid rgba(255, 255, 255, 0.28);
+  border-radius: 18px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.86);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  animation: sectionReveal 0.22s var(--spring-expand);
+}
+
+.step-spinner {
+  width: 13px;
+  height: 13px;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  border-top-color: #FFFFFF;
+  border-radius: 50%;
+  animation: spinStep 0.75s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes spinStep {
+  to { transform: rotate(360deg); }
+}
+
+.step-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.step-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.step-desc {
+  font-size: 11px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.step-banner.is-confirmation {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.step-banner.is-confirmation .step-desc {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.45;
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 6px 8px;
+  margin-top: 4px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-y: auto;
+  max-height: 120px;
+  text-overflow: clip;
+  user-select: text;
+}
+
+.step-banner.is-confirmation .confirm-actions {
+  justify-content: flex-end;
+}
+
+.confirm-actions {
+  display: flex;
+  gap: 5px;
+}
+
+.confirm-btn {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.confirm-btn.yes {
+  background: #FFFFFF;
+  color: #000000;
+  border: 1px solid #FFFFFF;
+}
+
+.confirm-btn.no {
+  background: transparent;
+  color: #FFFFFF;
+  border: 1px solid var(--border-strong);
+}
+
+/* Hand-Drawn Black & White Speech Bubble (.island-card) */
+.island-card {
+  position: relative;
+  width: fit-content;
+  min-width: 195px;
+  max-width: 336px;
+  margin-top: 6px;
+  padding: 12px 15px 14px 15px;
+  background: #000000;
+  color: #FFFFFF;
+  border: 2px solid #FFFFFF;
+  border-radius: 26px 20px 28px 22px / 22px 27px 20px 25px;
+  box-shadow:
+    inset 0 0 0 3px #000000,
+    inset 0 0 0 4px rgba(255, 255, 255, 0.18),
+    0 14px 36px rgba(0, 0, 0, 0.94);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  overflow: visible;
+  animation: sectionReveal 0.24s var(--spring-bounce);
+}
+
+/* Second imperfect sketchy outer stroke */
+.island-card::after {
+  content: "";
+  position: absolute;
+  inset: -4px -3px -3px -4px;
+  border: 1.2px solid rgba(255, 255, 255, 0.62);
+  border-radius: 30px 18px 25px 28px / 19px 30px 22px 27px;
+  pointer-events: none;
+  transform: rotate(-0.6deg);
+}
+
+/* Hand-drawn curved SVG speech tail pointing up toward Yum's circle */
+.bubble-tail-svg {
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 4;
+  overflow: visible;
+}
+
+.island-card.is-bubble-expanded {
+  width: 336px;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.card-header-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.card-tag {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #000000;
+  background: #FFFFFF;
+  padding: 1.5px 6px;
+  border-radius: 5px;
+}
+
+.auto-dismiss-timer {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.card-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.card-action-btn,
+.card-close-btn {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.card-action-btn:hover,
+.card-close-btn:hover,
+.card-action-btn.pinned {
+  background: #FFFFFF;
+  color: #000000;
+  border-color: #FFFFFF;
+}
+
+.card-user-prompt {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 5px 9px;
+  font-size: 11px;
+}
+
+.prompt-prefix {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #000000;
+  background: #FFFFFF;
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+.user-prompt-text {
+  color: #FFFFFF;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.card-content {
+  font-size: 13px;
+  line-height: 1.48;
+  color: #FFFFFF;
+  overflow-y: auto;
+  max-height: 108px;
+  padding-right: 4px;
+  user-select: text;
+  transition: max-height 0.26s var(--spring-expand);
+}
+
+.island-card.is-bubble-expanded .card-content {
+  max-height: 290px;
+}
+
+.management-drawer {
+  width: 336px;
+  background: #0a0a0a;
+  border: 1.5px solid rgba(255, 255, 255, 0.28);
+  border-radius: 22px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.92);
+  overflow: hidden;
+}
+
+.offline-recovery-banner {
+  width: 332px;
+  background: #0a0a0a;
+  border: 1.5px solid rgba(255, 255, 255, 0.28);
+  border-radius: 18px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.88);
+}
+
+/* Monochrome Scrollbars */
+.card-content::-webkit-scrollbar,
+.history-stream::-webkit-scrollbar,
+.todos-list::-webkit-scrollbar,
+.memory-list::-webkit-scrollbar,
+.settings-container::-webkit-scrollbar {
+  width: 3px;
+}
+
+.card-content::-webkit-scrollbar-thumb,
+.history-stream::-webkit-scrollbar-thumb,
+.todos-list::-webkit-scrollbar-thumb,
+.memory-list::-webkit-scrollbar-thumb,
+.settings-container::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.35);
+  border-radius: 3px;
+}
+
+.spoken-sentence.active {
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.spoken-sentence.past {
+  color: var(--text-secondary);
+}
+
+.inline-code {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid var(--border-subtle);
+  padding: 1px 5px;
+  border-radius: 4px;
+  color: #FFFFFF;
+}
+
+.code-card {
+  margin: 6px 0;
+  background: #080808;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.code-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 10px;
+  background: rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 11px;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+}
+
+.code-copy-btn {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 5px;
+  color: #FFFFFF;
+  font-size: 11px;
+  padding: 1px 6px;
+  cursor: pointer;
+}
+
+.code-copy-btn:hover {
+  background: #FFFFFF;
+  color: #000000;
+}
+
+.code-content {
+  padding: 8px 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.4;
+  overflow-x: auto;
+  color: #FFFFFF;
+}
+
+/* ==========================================================================
+   4. Right-Click Popout Management Panel (.management-drawer)
+   ========================================================================== */
+
+.management-drawer {
+  width: 100%;
+  padding: 10px 14px 14px 14px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 310px;
+  overflow: hidden;
+  animation: sectionReveal 0.25s var(--spring-expand);
+}
+
+.drawer-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.mono-pill-btn {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  padding: 4px 9px;
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transition: all 0.16s ease;
+}
+
+.mono-pill-btn:hover,
+.mono-pill-btn.mode-brain {
+  background: #FFFFFF;
+  color: #000000;
+  border-color: #FFFFFF;
+}
+
+.drawer-close-inline {
+  margin-left: auto;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: 11px;
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.drawer-close-inline:hover {
+  background: #FFFFFF;
+  color: #000000;
+}
+
+.drawer-tabs-bar {
+  display: flex;
+  align-items: center;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 2.5px;
+  gap: 2px;
+}
+
+.drawer-tab {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 4px 6px;
+  background: transparent;
+  border: none;
+  border-radius: 7px;
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.drawer-tab:hover {
+  color: #FFFFFF;
+}
+
+.drawer-tab.active {
+  background: #FFFFFF;
+  color: #000000;
+  font-weight: 700;
+}
+
+.tab-badge {
+  background: #000000;
+  color: #FFFFFF;
+  border: 1px solid #FFFFFF;
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 8px;
+  padding: 0 5px;
+  line-height: 15px;
+  height: 15px;
+}
+
+.drawer-tab-body {
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.tab-pane {
+  display: none;
+  flex-direction: column;
+  height: 100%;
+  gap: 7px;
+  overflow: hidden;
+}
+
+.tab-pane.active {
+  display: flex;
+}
+
+.pane-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.pane-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-secondary);
+}
+
+.pane-action-btn {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 7px;
+  padding: 2.5px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #FFFFFF;
+  cursor: pointer;
+}
+
+.pane-action-btn:hover {
+  background: #FFFFFF;
+  color: #000000;
+}
+
+.pane-empty {
+  font-size: 11px;
+  color: var(--text-muted);
+  text-align: center;
+  padding: 20px 10px;
+}
+
+.history-stream,
+.todos-list,
+.memory-list,
+.settings-container {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-right: 4px;
+}
+
+.history-bubble {
+  padding: 7px 10px;
+  border-radius: 12px;
+  font-size: 11.5px;
+  line-height: 1.4;
+  user-select: text;
+}
+
+.history-bubble.user {
+  align-self: flex-end;
+  background: #FFFFFF;
+  color: #000000;
+  max-width: 85%;
+  font-weight: 600;
+}
+
+.history-bubble.assistant {
+  align-self: flex-start;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  color: #FFFFFF;
+  max-width: 90%;
+}
+
+/* Tasks & Memory Items */
+.todo-add-form {
+  display: flex;
+  gap: 5px;
+}
+
+.todo-input {
+  flex: 1;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 5px 9px;
+  font-size: 11px;
+  color: #FFFFFF;
+  outline: none;
+}
+
+.todo-input:focus {
+  border-color: #FFFFFF;
+}
+
+.todo-add-btn {
+  background: #FFFFFF;
+  color: #000000;
+  border: none;
+  border-radius: 8px;
+  width: 26px;
+  height: 26px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 6px 9px;
+}
+
+.todo-item.completed {
+  opacity: 0.4;
+}
+
+.todo-check {
+  accent-color: #FFFFFF;
+  cursor: pointer;
+}
+
+.todo-text {
+  flex: 1;
+  font-size: 11.5px;
+  color: #FFFFFF;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.todo-due {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.item-del-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: 11px;
+  padding: 2px 4px;
+}
+
+.item-del-btn:hover {
+  color: #FFFFFF;
+}
+
+.memory-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 7px 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.memory-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.memory-key {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #FFFFFF;
+}
+
+.memory-conf {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.memory-value {
+  font-size: 11.5px;
+  color: var(--text-secondary);
+}
+
+.settings-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.settings-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.settings-select {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 5px 8px;
+  font-size: 11px;
+  color: #FFFFFF;
+  outline: none;
+}
+
+.settings-select option {
+  background: #000000;
+  color: #FFFFFF;
+}
+
+.settings-checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.settings-checkbox-label {
+  font-size: 11px;
+  color: #FFFFFF;
+  cursor: pointer;
+}
+
+.timers-display,
+.timers-text {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+/* Offline / Disconnected Recovery Hint Banner */
+.offline-recovery-banner {
+  width: 100%;
+  padding: 9px 12px 11px 12px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  animation: sectionReveal 0.22s var(--spring-expand);
+}
+
+.offline-recovery-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.offline-recovery-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.offline-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid #FFFFFF;
+}
+
+.offline-dismiss-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 11px;
+  cursor: pointer;
+  padding: 2px 5px;
+  border-radius: 4px;
+}
+
+.offline-dismiss-btn:hover {
+  color: #FFFFFF;
+  background: var(--bg-surface);
+}
+
+.offline-recovery-desc {
+  font-size: 11px;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.offline-recovery-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.offline-action-btn {
+  flex: 1;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 5px 9px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #FFFFFF;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.offline-action-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: var(--border-strong);
+}
+
+.offline-action-btn.primary {
+  background: #FFFFFF;
+  color: #000000;
+  border-color: #FFFFFF;
+}
+
+.offline-action-btn.primary:hover:not(:disabled) {
+  background: #e4e4e7;
+}
+
+.offline-action-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* About & Diagnostics Card inside Settings Tab */
+.about-card {
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid var(--border-subtle);
+  border-radius: 9px;
+  padding: 9px 10px;
+  gap: 7px;
+}
+
+.about-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.about-app-name {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.about-version-badge {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  padding: 1px 6px;
+}
+
+.about-meta-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.about-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+}
+
+.about-meta-key {
+  color: var(--text-muted);
+}
+
+.about-meta-val {
+  color: #FFFFFF;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+}
+
+.about-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 2px;
+}
+
+.about-actions-row .pane-action-btn {
+  flex: 1 1 auto;
+  text-align: center;
+  padding: 4px 6px;
+}
+
+/* ==========================================================================
+   5. Accessibility: Keyboard Focus & Reduced Motion
+   ========================================================================== */
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+[role="button"]:focus-visible {
+  outline: 2px solid #FFFFFF;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ==========================================================================
+   6. Pure Black & White Hand-Drawn Shapes (Zero Color, Imperfect Sketch Lines)
+   ========================================================================== */
+
+.island-input-bar,
+.step-banner,
+.offline-recovery-banner,
+.management-drawer {
+  background: #000000 !important;
+  color: #FFFFFF !important;
+  border: 2px solid #FFFFFF !important;
+  border-radius: var(--sketch-pill) !important;
+  box-shadow: var(--sketch-shadow) !important;
+}
+
+.card-tag,
+.prompt-prefix,
+.send-btn,
+.confirm-btn.yes,
+.todo-add-btn,
+.offline-action-btn.primary {
+  background: #FFFFFF !important;
+  color: #000000 !important;
+  border: 1.6px solid #FFFFFF !important;
+  border-radius: 14px 10px 16px 11px / 11px 15px 10px 14px !important;
+}
+
+.card-action-btn,
+.card-close-btn,
+.mono-pill-btn,
+.drawer-close-inline,
+.pane-action-btn,
+.confirm-btn.no,
+.offline-action-btn,
+.offline-dismiss-btn,
+.drawer-tab {
+  background: #0a0a0a !important;
+  color: #FFFFFF !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.62) !important;
+  border-radius: 16px 11px 18px 12px / 12px 17px 11px 15px !important;
+}
+
+.card-action-btn:hover,
+.card-close-btn:hover,
+.card-action-btn.pinned,
+.mono-pill-btn:hover,
+.pane-action-btn:hover,
+.drawer-tab.active {
+  background: #FFFFFF !important;
+  color: #000000 !important;
+  border-color: #FFFFFF !important;
+  transform: translateY(-1px) rotate(-0.8deg);
+}
+
+.prompt-input,
+.todo-input,
+.settings-select,
+.settings-input,
+select,
+input[type="text"] {
+  background: #0a0a0a !important;
+  color: #FFFFFF !important;
+  border: 1.6px solid rgba(255, 255, 255, 0.55) !important;
+  border-radius: 14px 10px 16px 12px / 11px 15px 10px 14px !important;
+}
+
+.card-user-prompt,
+.history-bubble,
+.todo-item,
+.memory-item,
+.step-banner.is-confirmation .step-desc {
+  background: #0a0a0a !important;
+  color: #FFFFFF !important;
+  border: 1.4px dashed rgba(255, 255, 255, 0.38) !important;
+  border-radius: 16px 11px 17px 12px / 12px 16px 11px 15px !important;
+}
+
+.card-content::-webkit-scrollbar-thumb,
+.history-stream::-webkit-scrollbar-thumb,
+.todos-list::-webkit-scrollbar-thumb,
+.memory-list::-webkit-scrollbar-thumb,
+.settings-container::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.45) !important;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+[role="button"]:focus-visible {
+  outline: 2px dashed #FFFFFF !important;
+}
